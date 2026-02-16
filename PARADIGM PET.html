@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigm Pet Professionals - Interactive Prototype</title>
+    <style>
+       
+        :root {
+            --midnight: #003B6D; /* Midnight Blue */
+            --bluesky: #6699CC;  /* Blue Sky */
+            --dimgray: #676767;  /* Dim gray */
+            --silver: #BDBDBD;   /* Silver */
+        }
+
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            color: var(--dimgray); /* Body Text Color */
+            line-height: 1.6; 
+            background-color: #fff; 
+        }
+
+.logo-container {
+    display: flex;
+    align-items: center; 
+    gap: 20px; 
+}
+
+.slogan {
+    color: white; 
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.1em;
+    border-left: 2px solid var(--silver); 
+    padding-left: 20px;
+    max-width: 250px; 
+    line-height: 1.2;
+}
+
+
+.logo img { 
+    height: 60px; 
+    width: auto;
+}
+
+.hub-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.hub-checklist li {
+    background: #fff;
+    border: 1px solid var(--silver);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-left: 5px solid var(--bluesky);
+    display: flex;
+    align-items: center;
+}
+
+.hub-checklist li::before {
+    content: "✓";
+    color: var(--midnight);
+    font-weight: bold;
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+.hub-intro {
+    background: var(--midnight);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.hub-intro h2 { color: white; margin-top: 0; }
+
+header { 
+    background: var(--midnight); 
+    padding: 15px 5%; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    color: white;
+}
+        nav {
+            background: var(--bluesky); 
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        nav a { 
+            margin-left: 10px; 
+            text-decoration: none; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            font-size: 0.85em;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+
+       
+        nav a.active-link {
+            background-color: var(--midnight);
+            border-radius: 4px;
+            outline: 2px solid var(--silver);
+        }
+
+        nav a:hover { background: rgba(0, 59, 109, 0.5); }
+
+        .container { width: 90%; max-width: 1100px; margin: 20px auto; padding-bottom: 60px; }
+        
+        /* SECTIONS */
+        .page { display: none; border: 1px solid var(--silver); padding: 20px; background: white; }
+        .active { display: block; }
+
+        /* HEADERS */
+        h1, h2, h3 { color: var(--midnight); } /* Title/Header Levels */
+
+        /* HERO SECTION */
+        .hero { position: relative; border: 2px solid var(--midnight); margin-bottom: 30px; text-align: center; overflow: hidden; height: 400px; }
+        .hero img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,0.95); padding: 20px; border: 2px solid var(--midnight); }
+
+        /* CATEGORY GRID */
+        .grid { display: flex; gap: 20px; margin: 20px 0; }
+        .card { flex: 1; border: 2px solid var(--silver); padding: 10px; text-align: center; }
+        .card img { width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid var(--silver); margin-bottom: 10px; }
+
+        /* BUTTONS */
+        .btn { background: var(--midnight); color: white; padding: 12px 24px; border: none; cursor: pointer; font-weight: bold; text-transform: uppercase; margin-top: 10px; }
+        .btn:hover { background: var(--bluesky); }
+
+        /* LINE BREAKS & LINKS */
+        hr { border: 0; border-top: 2px solid var(--silver); margin: 20px 0; } /* Line Breaks */
+        a { color: var(--midnight); font-weight: bold; } /* Link color */
+
+        /* FORM */
+        fieldset { border: 1px solid var(--bluesky); padding: 20px; margin-bottom: 20px; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: var(--midnight); }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid var(--silver); }
+
+        footer { background: var(--dimgray); color: white; padding: 20px 5%; font-size: 0.9em; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="name.png" alt="Paradigm Pet Professionals Logo">
+        <div class="slogan">Evidence-based pet care advice for every pet lover</div>
+    </div>
+    <nav id="main-nav">
+        <a id="nav-home" onclick="showPage('home')">Home</a>
+        <a id="nav-dogs" onclick="showPage('dogs')">Dogs</a>
+        <a id="nav-cats" onclick="showPage('cats')">Cats</a>
+        <a id="nav-fish" onclick="showPage('fish')">Fish</a>
+        <a id="nav-new-hub" onclick="showPage('new-hub')">New Pet Owners Hub</a>
+        <a id="nav-consultation" onclick="showPage('consultation')">Consultation</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div id="home" class="page active">
+        <div class="hero">
+            <img src="dog1.png" alt="Dog running with stick">
+            <div class="hero-text">
+                <h1 style="margin-top: 0;">Pets are nature's gift to humanity.</h1>
+                <p>At Paradigm Pet Professionals, our mission is to offer resources to help you care for your furry, scaly, feathery, and slimy loved ones.</p>
+                <button class="btn" onclick="showPage('consultation')">Request a Consultation</button>
+            </div>
+        </div>
+        <p>Our pet experts—or “Pexperts”—have been working with pet owners and professionals alike for the past twelve years...</p>
+        <div class="content-body" style="padding: 0 10px;">
+            <p>It has been scientifically proven that opening our homes and hearts to a pet increases our longevity and improves our overall quality of life as well as the lives of our pets. Our pet experts—or <strong>“Pexperts”</strong>—have been working with pet owners and professionals alike for the past twelve years. They offer one-on-one consultations with current and prospective pet owners as well as group presentations designed for veterinary, pet shelter, and pet breeding professionals.</p>
+    
+            <p>Looking for basic pet care advice for the most common type of pets? Need additional help determining which type of pet is right for you and your family? We will work with you and provide tailored evidence-based pet care to ensure lifelong health and wellness of your new companion.</p>
+    
+            <div style="background: #f0f4f8; border-left: 5px solid #2e5984; padding: 15px; margin: 20px 0;">
+                <h3 style="margin-top: 0;">Looking for your new best friend?</h3>
+                <p>The following organizations can help you find and adopt the perfect companion:</p>
+                <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; list-style-type: square;">
+                    <li><a href="https://bestfriends.org/pet-care-resources/issues/pet-adoption-resources" target="_blank">General Pet Resources</a></li>
+                    <li><a href="https://www.aspca.org/" target="_blank">ASPCA</a></li>
+                    <li><a href="https://www.sterlingshelter.org/humane-society/koi-fish-rescue/" target="_blank">Fish Rescue</a></li>
+                    <li><a href="https://savethesnakes.org/snakerescuecall/" target="_blank">Snake Rescue</a></li>
+                    <li><a href="https://ftlob.rescuegroups.org/" target="_blank">Bird Rescue</a></li>
+                </ul>
+            </div>
+    
+            <p>We are also happy to help you navigate the adoption process! We will guide you through each step in the process from determining which type of pet is best suited for your family and home environment, to completing the necessary paperwork, to bringing your new loved one home.</p>
+            
+            <p><strong>Please fill out our contact form to request a consultation. We will contact you within 48 hours to schedule a consultation. All fields are required.</strong></p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <img src="dog.png" alt="Dog">
+                <h3>Dog Care</h3>
+                <button class="btn" onclick="showPage('dogs')">Go to Dogs</button>
+            </div>
+            <div class="card">
+                <img src="cat.png" alt="Cat">
+                <h3>Cat Care</h3>
+                <button class="btn" onclick="showPage('cats')">Go to Cats</button>
+            </div>
+            <div class="card">
+                <img src="fish.png" alt="Fish">
+                <h3>Fish Care</h3>
+                <button class="btn" onclick="showPage('fish')">Go to Fish</button>
+            </div>
+        </div>
+    
+    </div>
+
+    <div id="dogs" class="page">
+        <div class="hero" style="border: 2px solid #333; margin-bottom: 30px;">
+            <img src="dog1.png" alt="A happy social dog" style="width: 100%; height: auto; display: block; max-height: 400px; object-fit: cover;">
+        </div>
+    
+        <div class="content-block" style="background: #fff; padding: 20px; border: 1px solid #ddd; margin-bottom: 20px;">
+            <h1>Dog Owners Resource Center</h1>
+            <p>The domestic dog is an extremely social animal and offers a diverse variety of choices as there are well over 300 breeds recognized by the World Canine Organization. Adopting a dog offers mutual benefits between dog and owner, including reduced blood pressure and improved lipid profiles.</p>
+            
+            <div style="background: #f0f4f8; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px dashed #2e5984; text-align: center;">
+                <h4 style="margin-top: 0;">Want a personalized exercise plan?</h4>
+                <button class="btn" onclick="showPage('consultation')" style="width: auto;">Book With a Pexpert</button>
+            </div>
+    
+            <div class="resource-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Diet & Exercise</h3>
+                <p>Puppies should be nursed the first two months, introduced to three meals at 3–6 months, two meals at 6–12 months, and one meal after a year. <strong>Hydration is critical:</strong> a 15 percent loss in body water can be fatal.</p>
+                <p>Activity levels should range between 30–120 minutes per day. This includes brisk walks and playing with age-appropriate toys that do not pose a choking hazard.</p>
+            </div>
+    
+            
+    
+            <div class="resource-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Grooming & Handling</h3>
+                <p>Brush frequently to prevent matting and check for ticks/fleas. When bathing, ensure you use soap formulated for dogs and rinse thoroughly to avoid rashes.</p>
+                <p><strong>Proper Lifting:</strong> For large dogs, reach under the belly with both arms perpendicular to the dog, supporting the chest and rear simultaneously.</p>
+            </div>
+    
+            
+    
+            <div class="resource-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Vaccinations & Medications</h3>
+                <p>Core vaccines typically include hepatitis, rabies, and parvovirus. Your vet may also recommend vaccines for Bordetella, Lyme disease (Borrelia burgdorferi), and Leptospira based on your environment.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cats" class="page">
+        <div class="hero" style="border: 2px solid #333; margin-bottom: 30px;">
+            <img src="cat1.png" alt="Domestic cat" style="width: 100%; height: auto; display: block; max-height: 400px; object-fit: cover;">
+        </div>
+    
+        <div class="content-block" style="background: #fff; padding: 20px; border: 1px solid #ddd; margin-bottom: 20px;">
+            <h1>Cat Owners Resource Center</h1>
+            <p>Cats were first domesticated around 7500 BCE in the western Asia region and are currently the second most popular domestic pet in the United States. While there are over 60 unique documented cat breeds, care and diet can differ between breeds. However, some diets and practices are generally recommended for the well-being of your fluffy family member regardless of breed.</p>
+            
+            <div style="background: #f0f4f8; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px dashed #2e5984; text-align: center;">
+                <h4 style="margin-top: 0;">Need breed-specific advice?</h4>
+                <button class="btn" onclick="showPage('consultation')" style="width: auto;">Book With a Pexpert</button>
+            </div>
+    
+            <div class="age-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Zero to Four Weeks</h3>
+                <p>It is important the queen (a term commonly used for a female cat that is either pregnant or nursing) directly nurse her young if possible. Monitor your kitten’s growth closely to make sure its growth rate is progressing steadily. If any kitten is not growing at a sufficient rate, a caretaker might need to feed the kitten directly either with a bottle or a feeding tube. Some reasons why kittens might not gain weight appropriately include the following:</p>
+                <ul>
+                    <li>Too many other siblings are competing for mom's milk</li>
+                    <li>Gastrointestinal disease</li>
+                    <li>Environmental conditions such as extreme heat or cold, or unsanitary conditions</li>
+                </ul>
+            </div>
+    
+            
+    
+            <div class="age-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Four Weeks to One Year</h3>
+                <p>Kittens can start being introduced to soft wet kitten food typically around three to four weeks after birth. According to the ASPCA, kittens at this age should eat half to one cup of dry kitten food or six to nine ounces of wet kitten food per day. If your kitten has difficulties eating hard food, a small amount of water can be added to soften the food. Cat food that is optimized for kittens provides the additional nutrients that are needed for growth, energy, and wellness. Depending on the breed, your cat may have different dietary requirements. You should always consult with your veterinarian for recommendations.</p>
+            </div>
+    
+            <div class="age-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">One Year to Seven Years</h3>
+                <p>This age is when kittens reach the cat stage and do not need as many nutrients. At this age, their level of activity decreases, and so does their metabolism. It is not recommended to leave food out for the cats all day. Instead, provide food a couple times a day so they eat meals rather than snacking throughout the day. This practice reduces the risk of obesity and other weight-related feline ailments.</p>
+            </div>
+    
+            <div class="age-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Seven Years and More</h3>
+                <p>Much like many living organisms, the body begins to deteriorate and experience a lot of changes. Cats at this age should eat less fats and calories and more quality proteins. This means when you are purchasing packaged foods for your cat, look for food that states a particular protein (such as "salmon") and not just a category (such as fish). This usually means they are byproducts, or combinations, of lesser quality proteins.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="fish" class="page">
+        <div class="hero" style="border: 2px solid #333; margin-bottom: 30px;">
+            <img src="fish1.png" alt="Tranquil aquarium with freshwater fish" style="width: 100%; height: auto; display: block; max-height: 400px; object-fit: cover;">
+        </div>
+    
+        <div class="content-block" style="background: #fff; padding: 20px; border: 1px solid #ddd; margin-bottom: 20px;">
+            <h1>Aquatic Professionals Portal</h1>
+            <p>Fish represent a broad class of aquatic animals that can live in fresh or saltwater, depending on the species. Bringing fish into your home can be an exciting hobby, and the presence of a fish tank can induce feelings of peace and tranquility.</p>
+            
+            <div style="background: #f0f4f8; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px dashed #2e5984; text-align: center;">
+                <h4 style="margin-top: 0;">Planning a community tank?</h4>
+                <p style="font-size: 0.9em;">Consult with a “Pexpert” to ensure your fish species will get along!</p>
+                <button class="btn" onclick="showPage('consultation')" style="width: auto;">Book with a Pexpert</button>
+            </div>
+    
+            <p>Whether you are bringing your fish home for the first time or maintaining your aquarium, it is important to <strong>test your water once per week</strong> to ensure it is free from toxins.</p>
+    
+            <div class="resource-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Freshwater Fish Guidelines</h3>
+                <p>Ensure your fish are suited for a freshwater environment by following these general water chemistry guidelines:</p>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li><strong>pH Level:</strong> 6.8–7.6</li>
+                    <li><strong>Ammonia:</strong> Any level above zero is harmful</li>
+                    <li><strong>Nitrates:</strong> 5 to 10 ppm</li>
+                    <li><strong>Nitrites:</strong> Less than 0.5 ppm</li>
+                </ul>
+            </div>
+    
+            
+    
+            <div class="resource-section" style="border-left: 4px solid #2e5984; padding-left: 20px; margin: 25px 0;">
+                <h3 style="color: #2e5984; margin-top: 0;">Saltwater Fish Guidelines</h3>
+                <p>Following these general guidelines to avoid dangerous water conditions and ensure appropriate salinity:</p>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li><strong>Salinity:</strong> 1.020–1.028 sg</li>
+                    <li><strong>pH Level:</strong> 7.6–8.4</li>
+                    <li><strong>Ammonia:</strong> Any level above 0.1 ppm requires attention</li>
+                    <li><strong>Nitrates:</strong> 10 to 40 ppm</li>
+                    <li><strong>Nitrites:</strong> Less than 0.2 ppm</li>
+                </ul>
+            </div>
+    
+            <div style="background: #eee; padding: 15px; margin-top: 20px;">
+                <strong>Helpful Resources:</strong><br>
+                <a href="http://www.theaquariumwiki.org/wiki/How_to_make_tap_water_safe_for_fish" target="_blank">Making Tap Water Safe</a><br>
+                <a href="http://fishbase.org/home.htm" target="_blank">FishBase Species Database</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="new-hub" class="page">
+        <div class="hub-intro">
+            <h2>Welcome to Your Pet Journey</h2>
+            <p>Taking the first step into pet ownership is exciting! We are here to provide the evidence-based guidance you need to ensure a happy, healthy life for your new companion.</p>
+        </div>
+    
+        <div class="content-body">
+            <h3>First-Time Owner Essentials</h3>
+            <p>Before you bring your new loved one home, follow this simple checklist to ensure you're prepared:</p>
+            
+            
+    
+            <ul class="hub-checklist">
+                <li><strong>Environment Prep: </strong> Secure loose wires, remove toxic plants, and set up a dedicated "safe space."</li>
+                <li><strong>Nutrition Plan: </strong> Research the best life-stage food (check our Dog/Cat/Fish pages for details).</li>
+                <li><strong>Health First: </strong> Schedule your first "Pexpert" consultation or vet visit within the first 48 hours.</li>
+                <li><strong>Supplies: </strong> Gather basic bowls, bedding, and age-appropriate, safe toys.</li>
+            </ul>
+    
+            <hr>
+    
+            <div class="grid">
+                <div class="card" style="border-top: 5px solid var(--midnight);">
+                    <h3>Specific Care Guides</h3>
+                    <p>Ready for deeper details? Explore our specialized resource centers.</p>
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <button class="btn" onclick="showPage('dogs')">Dog Basics</button>
+                        <button class="btn" onclick="showPage('cats')">Cat Basics</button>
+                        <button class="btn" onclick="showPage('fish')">Fish Basics</button>
+                    </div>
+                </div>
+    
+                <div class="card" style="background: #f0f4f8; border: 2px dashed var(--midnight);">
+                    <h3>Feeling Overwhelmed?</h3>
+                    <p>Our Pexperts offer one-on-one sessions to answer every question, from paperwork to behavior.</p>
+                    <button class="btn" onclick="showPage('consultation')">Talk to a Pexpert</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="consultation" class="page">
+        <h2>Request a Consultation</h2>
+        <p>Fill out the form below. A "Pexpert" will contact you to confirm your appointment.</p>
+        
+        <form onsubmit="alert('Thank you! A Pexpert will contact you shortly.'); showPage('home'); return false;" aria-labelledby="form-title">
+            <fieldset style="border: 1px solid #333; padding: 20px; margin-bottom: 20px;">
+                <legend style="font-weight: bold; padding: 0 10px;">User Information</legend>
+                
+                <label for="user-name">Full Name*</label>
+                <input type="text" id="user-name" name="name" required placeholder="Enter your full name">
+    
+                <label for="user-phone">Phone Number*</label>
+                <input type="tel" id="user-phone" name="phone" required placeholder="(555) 555-5555">
+    
+                <label for="user-email">Email Address*</label>
+                <input type="email" id="user-email" name="email" required placeholder="email@example.com">
+    
+                <label for="user-timezone">Time Zone*</label>
+                <select id="user-timezone" name="timezone" required>
+                    <option value="">Select your time zone</option>
+                    <option value="EST">Eastern Standard Time (EST)</option>
+                    <option value="CST">Central Standard Time (CST)</option>
+                    <option value="MST">Mountain Standard Time (MST)</option>
+                    <option value="PST">Pacific Standard Time (PST)</option>
+                </select>
+            </fieldset>
+    
+            <fieldset style="border: 1px solid #333; padding: 20px;">
+                <legend style="font-weight: bold; padding: 0 10px;">Pet Information</legend>
+                
+                <label for="pet-name">Pet's Name*</label>
+                <input type="text" id="pet-name" name="petname" required>
+    
+                <label for="pet-type">Pet Type*</label>
+                <select id="pet-type" name="pettype" required>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Fish">Fish</option>
+                    <option value="Other">Other</option>
+                </select>
+    
+                <label for="pet-age">Pet's Age (Years)*</label>
+                <input type="number" id="pet-age" name="petage" min="0" required>
+            </fieldset>
+    
+            <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Submit Request to Pexperts</button>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    Paradigm Pet Professionals | Contact | Consultation CTA | Branding | Legal
+</footer>
+
+<script>
+    
+    function showPage(pageId) {
+        
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+
+        
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => link.classList.remove('active-link'));
+
+        
+        const activeLink = document.getElementById('nav-' + pageId);
+        if (activeLink) {
+            activeLink.classList.add('active-link');
+        }
+        
+       
+        window.scrollTo(0, 0);
+    }
+
+    // Initialize the home link as active on first load
+    window.onload = function() {
+        showPage('home');
+    };
+</script>
+</script>
+
+</body>
+</html>
